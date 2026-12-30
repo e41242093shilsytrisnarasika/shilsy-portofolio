@@ -21,7 +21,32 @@ import {
   SiMongodb,
   SiExpress,
   SiPostgresql,
+  SiSqlite,
+  SiPytorch,
+  SiCloudflare,
+  SiGooglecolab,
+  SiHostinger,
 } from "react-icons/si";
+import {
+  PythonIcon,
+  FlaskIcon,
+  PhpIcon,
+  RestApiIcon,
+  MySqlIcon,
+  YoloV11Icon,
+  OnnxRuntimeIcon,
+  OpenCvIcon,
+  OcrIcon,
+  NumPyIcon,
+  RaspberryPiIcon,
+  EmbeddedLinuxIcon,
+  SystemdIcon,
+  GpioIcon,
+  HcSr04Icon,
+  Sg90ServoIcon,
+  BreadboardIcon,
+  PhpMyAdminIcon,
+} from "./skills/AnprSkillIcons";
 import { PiCodeBold } from "react-icons/pi";
 import { LuBadge } from "react-icons/lu";
 import { LiaLayerGroupSolid } from "react-icons/lia";
@@ -63,6 +88,21 @@ const dummyProjects = [
     description: "Merancang sistem kasir dekstop laundry menggunakan Netbeans",
     tech: ["NetBeans", "Java", "Mysql", "Xampp"],
     image: "/certificate-images/Screenshot 2026-06-25 154016.png",
+    category: "Web/Apps",
+  },
+  {
+    title: "Automatic Number Plate Recognition",
+    description:
+      "mendeteksi, membaca, dan memvalidasi plat nomor kendaraan secara real-time",
+    tech: [
+      "Python",
+      "Yolo11n",
+      "Linux",
+      "Google Colab",
+      "OpenCV",
+      "Deep Learning",
+    ],
+    image: "/certificate-images/truckscan.jpeg",
     category: "Web/Apps",
   },
 ];
@@ -117,10 +157,52 @@ const userCertificates = [
     link: "public/certificates/akuntan.pdf",
     image: "/certificate-images/akuntan.png",
   },
+
+  {
+    title: "JDSxSLB_DrillingCertificate",
+    issuer: "Drilling Certificate",
+    date: "5 December 2026",
+    link: "public/certificates/JDSxSLB_DrillingCertificate.pdf",
+    image: "/certificate-images/Drilling.png",
+  },
+
+  {
+    title: "Sertifikat AI Agent for Data Analysis",
+    issuer: "IBM SkillsBuild × Hacktiv8",
+    date: "22 Desember 2026",
+    description:
+      "Program IBM SkillsBuild University Education bersama Hacktiv8 Indonesia (9 Jam / 12 JP) dengan Final Score 90.90. ID Sertifikat: 16700/H8/CSR/ISUE/V/2026.",
+    link: "/certificates/Certificate of Accomplishment.pdf",
+    image: "/certificate-images/ai-agent-certificate.png",
+    previews: [
+      {
+        label: "Certificate",
+        image: "/certificate-images/ai-agent-certificate.png",
+      },
+      {
+        label: "Transcript (1/2)",
+        image: "/certificate-images/ai-agent-transcript-1.png",
+      },
+      {
+        label: "Project Score (2/2)",
+        image: "/certificate-images/ai-agent-transcript-2.png",
+      },
+    ],
+    downloads: [
+      {
+        label: "Download / View Certificate PDF",
+        link: "/certificates/Certificate of Accomplishment.pdf",
+      },
+      {
+        label: "Download / View Transcript PDF",
+        link: "/certificates/StudentTranscript.pdf",
+      },
+    ],
+  },
 ];
 
 const techStack = {
-  frontend: [
+  Frontend: [
     { name: "React", icon: <FaReact className="text-[#61DAFB]" /> },
     {
       name: "Next.js",
@@ -134,18 +216,155 @@ const techStack = {
     { name: "HTML5", icon: <FaHtml5 className="text-[#E34F26]" /> },
     { name: "CSS3", icon: <FaCss3Alt className="text-[#1572B6]" /> },
   ],
-  backend: [
+  Backend: [
     { name: "Node.js", icon: <FaNodeJs className="text-[#339933]" /> },
     {
       name: "Express",
       icon: <SiExpress className="dark:text-white text-slate-900" />,
     },
+    {
+      name: "Python",
+      icon: <PythonIcon />,
+      role: "Core ANPR Inference, OCR & Edge Automation",
+      hoverClass:
+        "hover:border-[#3776AB]/60 dark:hover:shadow-[0_0_20px_rgba(55,118,171,0.22)]",
+    },
+    {
+      name: "Flask",
+      icon: <FlaskIcon className="dark:text-[#F8FAFC] text-slate-800" />,
+      role: "Live Camera Streaming & Edge Web Interface",
+      hoverClass:
+        "hover:border-cyan-400/50 dark:hover:shadow-[0_0_20px_rgba(34,211,238,0.18)]",
+    },
+    {
+      name: "PHP",
+      icon: <PhpIcon />,
+      role: "Whitelist Validation & Gatekeeper Backend API",
+      hoverClass:
+        "hover:border-[#777BB4]/60 dark:hover:shadow-[0_0_20px_rgba(119,123,180,0.22)]",
+    },
+    {
+      name: "RESTful API",
+      icon: <RestApiIcon />,
+      role: "Fail-Safe Server Gatekeeper Protocol (HTTP 200/403/503)",
+      hoverClass:
+        "hover:border-emerald-400/50 dark:hover:shadow-[0_0_20px_rgba(52,211,153,0.18)]",
+    },
   ],
-  database: [
+  Database: [
     { name: "MongoDB", icon: <SiMongodb className="text-[#47A248]" /> },
     { name: "PostgreSQL", icon: <SiPostgresql className="text-[#336791]" /> },
+    {
+      name: "MySQL",
+      icon: <MySqlIcon />,
+      role: "Vehicle Whitelist & Smart Gate Access Logs",
+      hoverClass:
+        "hover:border-[#38BDF8]/50 dark:hover:shadow-[0_0_20px_rgba(56,189,248,0.2)]",
+    },
+    {
+      name: "SQLite",
+      icon: <SiSqlite className="text-[#44A8E0] dark:text-[#7DD3FC]" />,
+      role: "Lightweight Local Edge Storage & Event Cache",
+      hoverClass:
+        "hover:border-sky-400/50 dark:hover:shadow-[0_0_20px_rgba(125,211,252,0.2)]",
+    },
   ],
-  tools: [
+  "AI & Computer Vision": [
+    {
+      name: "YOLOv11",
+      icon: <YoloV11Icon />,
+      role: "Real-Time Indonesian License Plate Detection",
+      hoverClass:
+        "hover:border-[#00F5D4]/55 dark:hover:shadow-[0_0_20px_rgba(0,245,212,0.2)]",
+    },
+    {
+      name: "ONNX Runtime",
+      icon: <OnnxRuntimeIcon />,
+      role: "Optimized Edge AI Inference on Raspberry Pi 4",
+      hoverClass:
+        "hover:border-blue-400/55 dark:hover:shadow-[0_0_20px_rgba(59,130,246,0.22)]",
+    },
+    {
+      name: "OpenCV",
+      icon: <OpenCvIcon />,
+      role: "Camera Stream Processing & Plate Region Cropping",
+      hoverClass:
+        "hover:border-emerald-400/50 dark:hover:shadow-[0_0_20px_rgba(52,199,89,0.18)]",
+    },
+    {
+      name: "PyTorch",
+      icon: <SiPytorch className="text-[#EE4C2C]" />,
+      role: "Model Training, Epoch Tracking & Evaluation",
+      hoverClass:
+        "hover:border-[#EE4C2C]/55 dark:hover:shadow-[0_0_20px_rgba(238,76,44,0.22)]",
+    },
+    {
+      name: "OCR",
+      icon: <OcrIcon className="dark:text-white text-slate-800" />,
+      role: "Alphanumeric Plate Character Recognition (A-Z / 0-9)",
+      hoverClass:
+        "hover:border-cyan-400/55 dark:hover:shadow-[0_0_20px_rgba(34,211,238,0.2)]",
+    },
+    {
+      name: "NumPy",
+      icon: <NumPyIcon />,
+      role: "Matrix Operations & Confusion Matrix Evaluation",
+      hoverClass:
+        "hover:border-[#4DABCF]/55 dark:hover:shadow-[0_0_20px_rgba(77,171,207,0.2)]",
+    },
+  ],
+  "IoT & Embedded Systems": [
+    {
+      name: "Raspberry Pi 4",
+      icon: <RaspberryPiIcon />,
+      role: "Edge AI Controller & Smart Gate Engine",
+      hoverClass:
+        "hover:border-[#C51A4A]/60 dark:hover:shadow-[0_0_20px_rgba(197,26,74,0.24)]",
+    },
+    {
+      name: "Embedded Linux",
+      icon: <EmbeddedLinuxIcon />,
+      role: "Raspberry Pi OS Environment & Edge Runtime",
+      hoverClass:
+        "hover:border-[#FCC624]/55 dark:hover:shadow-[0_0_20px_rgba(252,198,36,0.2)]",
+    },
+    {
+      name: "systemd",
+      icon: <SystemdIcon />,
+      role: "Auto-Start Background Daemon & Reliable Service Control",
+      hoverClass:
+        "hover:border-[#30D158]/55 dark:hover:shadow-[0_0_20px_rgba(48,209,88,0.2)]",
+    },
+    {
+      name: "GPIO / rpi-lgpio",
+      icon: <GpioIcon />,
+      role: "Hardware Pin Control & Real-Time PWM Signals",
+      hoverClass:
+        "hover:border-emerald-400/55 dark:hover:shadow-[0_0_20px_rgba(16,185,129,0.2)]",
+    },
+    {
+      name: "HC-SR04 Sensor",
+      icon: <HcSr04Icon />,
+      role: "Dual Ultrasonic Arrival & Exit Gate Triggers (S1/S2)",
+      hoverClass:
+        "hover:border-blue-400/55 dark:hover:shadow-[0_0_20px_rgba(37,99,235,0.22)]",
+    },
+    {
+      name: "SG90 Servo",
+      icon: <Sg90ServoIcon />,
+      role: "Automated 90° Smart Gate Barrier Actuator",
+      hoverClass:
+        "hover:border-blue-400/55 dark:hover:shadow-[0_0_20px_rgba(59,130,246,0.22)]",
+    },
+    {
+      name: "Breadboard & Wiring",
+      icon: <BreadboardIcon />,
+      role: "Hardware Circuit Prototyping, Relay & Power Distribution",
+      hoverClass:
+        "hover:border-amber-400/50 dark:hover:shadow-[0_0_20px_rgba(245,158,11,0.18)]",
+    },
+  ],
+  Tools: [
     {
       name: "Git & GitHub",
       icon: <FaGithub className="dark:text-white text-slate-900" />,
@@ -155,6 +374,34 @@ const techStack = {
       icon: <SiVercel className="dark:text-white text-slate-900" />,
     },
     { name: "Figma", icon: <FaFigma className="text-[#F24E1E]" /> },
+    {
+      name: "Cloudflare Tunnel",
+      icon: <SiCloudflare className="text-[#F38020]" />,
+      role: "Secure Remote Access to Edge Camera Dashboard",
+      hoverClass:
+        "hover:border-[#F38020]/55 dark:hover:shadow-[0_0_20px_rgba(243,128,32,0.22)]",
+    },
+    {
+      name: "Google Colab",
+      icon: <SiGooglecolab className="text-[#F9AB00]" />,
+      role: "Cloud GPU Training & Dataset Visual Verification",
+      hoverClass:
+        "hover:border-[#F9AB00]/55 dark:hover:shadow-[0_0_20px_rgba(249,171,0,0.22)]",
+    },
+    {
+      name: "Hostinger",
+      icon: <SiHostinger className="text-[#673DE6] dark:text-[#8B5CF6]" />,
+      role: "Production Web Dashboard & Gatekeeper Hosting",
+      hoverClass:
+        "hover:border-[#8B5CF6]/55 dark:hover:shadow-[0_0_20px_rgba(139,92,246,0.22)]",
+    },
+    {
+      name: "phpMyAdmin",
+      icon: <PhpMyAdminIcon />,
+      role: "MySQL Whitelist & Vehicle Access Log Management",
+      hoverClass:
+        "hover:border-[#F89C0E]/55 dark:hover:shadow-[0_0_20px_rgba(248,156,14,0.2)]",
+    },
     { name: "Tools Lain", icon: <FaTools className="text-gray-400" /> },
   ],
 };
@@ -422,7 +669,30 @@ const ProjectCard = ({ project, onClick }) => {
 // KOMPONEN PREVIEW MODAL SERTIFIKAT
 // ===================================
 const CertificatePreviewModal = ({ certificate, onClose }) => {
+  const [activePreviewIndex, setActivePreviewIndex] = useState(0);
+
+  useEffect(() => {
+    setActivePreviewIndex(0);
+  }, [certificate]);
+
   if (!certificate) return null;
+
+  const previews =
+    certificate.previews && certificate.previews.length > 0
+      ? certificate.previews
+      : [{ label: "Certificate", image: certificate.image }];
+
+  const activePreview = previews[activePreviewIndex] || previews[0];
+
+  const downloads =
+    certificate.downloads && certificate.downloads.length > 0
+      ? certificate.downloads
+      : [
+          {
+            label: "Download / View PDF",
+            link: certificate.link,
+          },
+        ];
 
   return (
     <motion.div
@@ -437,7 +707,7 @@ const CertificatePreviewModal = ({ certificate, onClose }) => {
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.9, opacity: 0, y: 50 }}
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        className="relative max-w-4xl w-full dark:bg-slate-900/90 bg-white/95 backdrop-blur-xl rounded-3xl border dark:border-white/10 border-slate-200 shadow-2xl overflow-hidden flex flex-col md:flex-row"
+        className="relative max-w-4xl w-full max-h-[90vh] overflow-y-auto dark:bg-slate-900/90 bg-white/95 backdrop-blur-xl rounded-3xl border dark:border-white/10 border-slate-200 shadow-2xl flex flex-col md:flex-row"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -451,12 +721,32 @@ const CertificatePreviewModal = ({ certificate, onClose }) => {
         </div>
 
         {/* Image Section */}
-        <div className="w-full md:w-3/5 relative min-h-[300px] md:min-h-[500px] bg-slate-900">
-          <img
-            src={certificate.image}
-            alt={certificate.title}
-            className="absolute inset-0 w-full h-full object-contain p-4 bg-slate-950/50"
-          />
+        <div className="w-full md:w-3/5 relative min-h-[320px] md:min-h-[500px] bg-slate-900 flex flex-col">
+          <div className="relative flex-1 min-h-[300px]">
+            <img
+              src={activePreview.image}
+              alt={`${certificate.title} - ${activePreview.label}`}
+              className="absolute inset-0 w-full h-full object-contain p-4 bg-slate-950/50"
+            />
+          </div>
+          {previews.length > 1 && (
+            <div className="relative z-10 flex flex-wrap items-center justify-center gap-2 px-4 py-3 bg-slate-950/80 border-t border-white/10">
+              {previews.map((item, idx) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => setActivePreviewIndex(idx)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 border ${
+                    activePreviewIndex === idx
+                      ? "bg-cyan-500/20 text-cyan-300 border-cyan-400/50 shadow-sm"
+                      : "bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Content Section */}
@@ -471,18 +761,30 @@ const CertificatePreviewModal = ({ certificate, onClose }) => {
             <p className="text-slate-400 font-mono text-sm">
               {certificate.date}
             </p>
+            {certificate.description && (
+              <p className="mt-3 text-sm dark:text-slate-300 text-slate-600 leading-relaxed">
+                {certificate.description}
+              </p>
+            )}
           </div>
 
-          <div className="space-y-4 mt-auto">
-            <a
-              href={certificate.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full px-6 py-3 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold rounded-xl transition-all duration-300 shadow-lg hover:shadow-cyan-500/25 group"
-            >
-              <FaDownload className="group-hover:animate-bounce" />
-              <span>Download / View PDF</span>
-            </a>
+          <div className="space-y-3 mt-auto">
+            {downloads.map((doc, idx) => (
+              <a
+                key={doc.label}
+                href={doc.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`flex items-center justify-center gap-2 w-full px-6 py-3 text-white font-bold rounded-xl transition-all duration-300 shadow-lg group text-sm ${
+                  idx === 0
+                    ? "bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 hover:shadow-cyan-500/25"
+                    : "bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 hover:shadow-emerald-500/25"
+                }`}
+              >
+                <FaDownload className="group-hover:animate-bounce shrink-0" />
+                <span>{doc.label}</span>
+              </a>
+            ))}
 
             <button
               onClick={onClose}
@@ -514,7 +816,7 @@ function ProjectSection() {
   const [loadingCerts, setLoadingCerts] = useState(true);
 
   // === CHANGE START: State dan konstanta untuk Show More/Less ===
-  const INITIAL_CERTIFICATES_TO_SHOW = 6;
+  const INITIAL_CERTIFICATES_TO_SHOW = 9;
   const [visibleCertificatesCount, setVisibleCertificatesCount] = useState(
     INITIAL_CERTIFICATES_TO_SHOW,
   );
@@ -881,17 +1183,23 @@ function ProjectSection() {
                 <div className="max-w-4xl mx-auto space-y-8">
                   {Object.entries(techStack).map(([category, techs]) => (
                     <div key={category}>
-                      <h3 className="text-xl font-bold dark:text-cyan-300 text-cyan-600 capitalize mb-4 border-b-2 dark:border-slate-800 border-slate-200 pb-2">
+                      <h3 className="text-xl font-bold dark:text-cyan-300 text-cyan-600 mb-4 border-b-2 dark:border-slate-800 border-slate-200 pb-2">
                         {category}
                       </h3>
                       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
                         {techs.map((tech, i) => (
                           <div
-                            key={i}
-                            className="flex flex-col items-center justify-center gap-3 p-4 rounded-xl dark:bg-slate-900/70 bg-white border dark:border-slate-800 border-slate-100 transition-all duration-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:border-cyan-500/30 dark:shadow-none shadow-md hover:shadow-lg dark:hover:shadow-none"
+                            key={tech.name || i}
+                            title={tech.role}
+                            className={`group flex flex-col items-center justify-center gap-3 p-4 rounded-xl dark:bg-slate-900/70 bg-white border dark:border-slate-800 border-slate-100 transition-all duration-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 dark:shadow-none shadow-md hover:shadow-lg ${
+                              tech.hoverClass ||
+                              "hover:border-cyan-500/40 dark:hover:shadow-[0_0_20px_rgba(34,211,238,0.12)]"
+                            }`}
                           >
-                            <div className="text-4xl">{tech.icon}</div>
-                            <p className="text-sm dark:text-slate-300 text-slate-600">
+                            <div className="text-4xl h-10 w-10 flex items-center justify-center transition-transform duration-300 ease-out group-hover:scale-110">
+                              {tech.icon}
+                            </div>
+                            <p className="text-sm text-center dark:text-slate-300 text-slate-600 leading-tight">
                               {tech.name}
                             </p>
                           </div>

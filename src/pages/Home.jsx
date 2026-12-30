@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import {
   FaGithub,
   FaLinkedin,
+  FaEnvelope,
   FaDownload,
   FaBriefcase,
   FaCode,
@@ -42,13 +43,13 @@ const Home = () => {
   const stats = [
     {
       icon: <FaCode />,
-      value: "4",
+      value: "5",
       title: "TOTAL PROJECTS",
       description: "Innovative web solutions crafted",
     },
     {
       icon: <FaCertificate />,
-      value: "6",
+      value: "7",
       title: "CERTIFICATES",
       description: "Professional skills validated",
     },
@@ -135,7 +136,7 @@ const Home = () => {
           >
             <TextGenerateEffect
               words={
-                "I craft responsive and visually engaging websites using React, Tailwind CSS, and modern web technologies."
+                "I engineer end-to-end intelligent systems—bridging Computer Vision, IoT edge devices, and modern full-stack web applications using Python, React, FastAPI, and embedded hardware."
               }
             />
           </motion.div>
@@ -143,6 +144,7 @@ const Home = () => {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.7, ease: "easeOut" }}
+            className="w-full"
           >
             <Skills />
           </motion.div>
@@ -169,6 +171,17 @@ const Home = () => {
               className="group relative flex h-12 w-12 items-center justify-center rounded-full border dark:border-slate-700 border-slate-200 dark:bg-slate-900/[0.8] bg-white text-slate-600 dark:text-white transition-all duration-300 hover:border-cyan-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:shadow-md dark:hover:shadow-[0_0_24px_2px_#00ffdc]"
             >
               <FaLinkedin className="h-6 w-6 dark:text-slate-400 text-slate-600 transition-all duration-300 group-hover:text-cyan-600 dark:group-hover:text-cyan-300" />
+            </a>
+            <a
+              href="mailto:shilsytrisnarasika@gmail.com"
+              aria-label="Send Email to shilsytrisnarasika@gmail.com"
+              title="shilsytrisnarasika@gmail.com"
+              className="group relative flex h-12 w-12 items-center justify-center rounded-full border dark:border-slate-700 border-slate-200 dark:bg-slate-900/[0.8] bg-white text-slate-600 dark:text-white transition-all duration-300 hover:border-cyan-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:shadow-md dark:hover:shadow-[0_0_24px_2px_#00ffdc]"
+            >
+              <FaEnvelope className="h-5 w-5 dark:text-slate-400 text-slate-600 transition-all duration-300 group-hover:text-cyan-600 dark:group-hover:text-cyan-300" />
+              <span className="pointer-events-none hidden sm:block absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md dark:bg-slate-900/95 bg-slate-800 border border-cyan-500/30 px-2.5 py-1 text-[11px] font-mono text-cyan-200 opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0 shadow-lg">
+                shilsytrisnarasika@gmail.com
+              </span>
             </a>
           </motion.div>
         </div>
@@ -322,16 +335,21 @@ const Home = () => {
             <p className="dark:text-white/80 text-slate-600 leading-relaxed mt-4 font-cascadia text-justify">
               I am a software developer with an educational background in
               Information Technology, focusing on creating functional and
-              intuitive digital solutions. I have primary expertise in
-              Full-Stack Web development (Laravel, PHP, React) as well as Mobile
-              application creation (Android Native, Flutter). In my work
-              approach, I design systems comprehensively, from modern UI/UX
-              aesthetics, organizing efficient database architecture, to
-              implementing Software Quality Assurance (SQA) standards to
-              maintain product reliability. With a strong analytical mindset and
-              deep interest in automation and AI technology integration, I am
-              always ready to build efficient, scalable, and impactful
-              technology products for users
+              intuitive digital solutions across both software and hardware.
+              Alongside my primary expertise in Full-Stack Web development
+              (Laravel, PHP, React) and Mobile application creation (Android
+              Native, Flutter), I also build end-to-end IoT and Automatic Number
+              Plate Recognition (ANPR) systems—integrating Python-based Computer
+              Vision software (YOLOv11/ONNX, OCR), Embedded Linux, and fail-safe
+              API validation with hands-on hardware assembly (Raspberry Pi 4,
+              HC-SR04 ultrasonic sensors, SG90 servo actuators, GPIO wiring, and
+              voltage protection). In my work approach, I design systems
+              comprehensively, from modern UI/UX aesthetics and organizing
+              efficient database architecture to implementing Software Quality
+              Assurance (SQA) standards to maintain product reliability. With a
+              strong analytical mindset and a deep interest in automation and AI
+              technology integration, I am always ready to build efficient,
+              scalable, and impactful technology products for users.
             </p>
             <div className="my-6 dark:bg-slate-900/50 bg-slate-50 border-l-4 dark:border-[#00ffdc] border-cyan-600 p-4 rounded-r-lg italic dark:text-white/70 text-slate-700 font-cascadia dark:shadow-none shadow-md">
               "Whoever strives shall succeed."

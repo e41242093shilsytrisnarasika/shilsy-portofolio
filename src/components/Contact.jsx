@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FaGithub,
+  FaLinkedin,
   FaPaperPlane,
   FaUser,
   FaEnvelope,
@@ -12,6 +13,8 @@ import {
   FaTrash,
   FaCog,
   FaThumbtack,
+  FaCopy,
+  FaCheck,
 } from "react-icons/fa";
 import { SiTiktok } from "react-icons/si";
 import AdminDashboard from "./AdminDashboard";
@@ -39,6 +42,7 @@ const Contact = () => {
   const [isSubmittingComment, setIsSubmittingComment] = useState(false);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const { isAuthenticated } = useAdmin();
 
@@ -220,13 +224,42 @@ const Contact = () => {
     }
   };
 
+  const handleCopyEmail = (e, email) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(email).then(() => {
+        setCopiedEmail(true);
+        setTimeout(() => setCopiedEmail(false), 2000);
+      });
+    }
+  };
+
   const socialLinks = [
+    {
+      name: "LinkedIn",
+      icon: <FaLinkedin />,
+      url: "https://www.linkedin.com/in/shilsy-trisna-r-263b8529a/",
+      subtitle: "Connect with me on LinkedIn",
+      color: "from-blue-600 to-blue-800",
+      hoverColor: "hover:shadow-blue-500/25",
+    },
     {
       name: "GitHub",
       icon: <FaGithub />,
       url: "https://github.com/e41242093shilsytrisnarasika",
+      subtitle: "Follow me on GitHub",
       color: "from-gray-600 to-gray-800",
       hoverColor: "hover:shadow-gray-500/25",
+    },
+    {
+      name: "Email",
+      icon: <FaEnvelope />,
+      url: "mailto:shilsytrisnarasika@gmail.com",
+      email: "shilsytrisnarasika@gmail.com",
+      subtitle: "shilsytrisnarasika@gmail.com",
+      color: "from-cyan-600 to-emerald-600",
+      hoverColor: "hover:shadow-cyan-500/25",
     },
   ];
 
@@ -398,33 +431,58 @@ const Contact = () => {
                   Connect With Me
                 </h3>
                 <div className="grid gap-4">
-                  {socialLinks.map((social, index) => (
-                    <motion.a
-                      key={social.name}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: index * 0.1 }}
-                      whileHover={{ scale: 1.02, x: 10 }}
-                      className={`group flex items-center gap-4 p-4 bg-gradient-to-r ${social.color} rounded-xl text-white transition-all duration-300 ${social.hoverColor} hover:shadow-xl`}
-                    >
-                      <div className="text-2xl group-hover:scale-110 transition-transform duration-300">
-                        {social.icon}
-                      </div>
-                      <div className="flex-1">
-                        <span className="font-semibold">{social.name}</span>
-                        <p className="text-sm opacity-90">
-                          Follow me on {social.name}
-                        </p>
-                      </div>
-                      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <FaReply className="rotate-180" />
-                      </div>
-                    </motion.a>
-                  ))}
+                  {socialLinks.map((social, index) => {
+                    const isExternal = social.url.startsWith("http");
+                    return (
+                      <motion.a
+                        key={social.name}
+                        href={social.url}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: index * 0.1 }}
+                        whileHover={{ scale: 1.02, x: 10 }}
+                        className={`group flex items-center gap-4 p-4 bg-gradient-to-r ${social.color} rounded-xl text-white transition-all duration-300 ${social.hoverColor} hover:shadow-xl`}
+                      >
+                        <div className="text-2xl shrink-0 group-hover:scale-110 transition-transform duration-300">
+                          {social.icon}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <span className="font-semibold">{social.name}</span>
+                          <p className="text-sm opacity-90 break-all">
+                            {social.subtitle || `Follow me on ${social.name}`}
+                          </p>
+                        </div>
+                        {social.email ? (
+                          <button
+                            type="button"
+                            onClick={(e) => handleCopyEmail(e, social.email)}
+                            title={copiedEmail ? "Email disalin!" : "Salin alamat email"}
+                            aria-label="Salin alamat email"
+                            className="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-sm text-xs font-medium transition-colors duration-200"
+                          >
+                            {copiedEmail ? (
+                              <>
+                                <FaCheck className="text-emerald-200" />
+                                <span>Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <FaCopy />
+                                <span className="hidden sm:inline">Copy</span>
+                              </>
+                            )}
+                          </button>
+                        ) : (
+                          <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <FaReply className="rotate-180" />
+                          </div>
+                        )}
+                      </motion.a>
+                    );
+                  })}
                 </div>
               </div>
             </div>
