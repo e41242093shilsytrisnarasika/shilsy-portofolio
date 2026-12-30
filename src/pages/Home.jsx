@@ -357,7 +357,7 @@ const Home = () => {
             <div className="flex flex-row sm:flex-row gap-4 mt-8 justify-center md:justify-start items-center">
               <ButtonMovingBorder
                 as="a"
-                href="/cv_shilsytrisnarasika.pdf"
+                href="/public/models/CV_Shilsy_Trisna_Rasika.docx"
                 download
                 duration={3000}
                 borderRadius="0.75rem"
