@@ -357,8 +357,8 @@ const Home = () => {
             <div className="flex flex-row sm:flex-row gap-4 mt-8 justify-center md:justify-start items-center">
               <ButtonMovingBorder
                 as="a"
-                href="/public/models/CV_Shilsy_Trisna_Rasika.docx"
-                download
+                href="/models/CV_Shilsy_Trisna_Rasika.docx"
+                download="CV_Shilsy_Trisna_Rasika.docx"
                 duration={3000}
                 borderRadius="0.75rem"
                 className="dark:bg-slate-900/[0.8] bg-white border dark:border-slate-800 border-slate-200 dark:text-white text-slate-800 font-semibold flex items-center justify-center gap-2 transition-all duration-300 dark:shadow-none shadow-md hover:shadow-lg dark:hover:shadow-[0_0_24px_8px_#40ffaa]"
